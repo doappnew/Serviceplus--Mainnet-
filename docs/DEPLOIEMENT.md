@@ -15,12 +15,18 @@ Variables d'environnement :
 | `DATABASE_URL`, `DATABASE_SSL` | base Mainnet (SSL actif) |
 | `JWT_SECRET` | ≥ 32 caractères aléatoires, propre au Mainnet |
 | `PI_API_KEY` | clé API de l'application **Mainnet** (Developer Portal) |
-| `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `ADMIN_NAME` | compte administrateur initial (mot de passe utilisé seulement à la création) |
 | `REQUEST_FEE_PI` | frais de demande de devis en Pi (défaut `0.5`, `0` = désactivé) |
 | `NODE_VERSION` | `22` |
 | `STRICT_HEADERS` | `1` quand l'application est stable |
 
 Ne jamais réutiliser les clés du Testnet. Aucune phrase secrète (seed) n'est nécessaire : l'application ne fait que recevoir des paiements.
+
+## 2 bis. Administrateur (dans l'application, onglet Compte)
+Il n'y a pas de compte administrateur séparé. L'administrateur est un compte Pi ordinaire qui a le rôle `admin` :
+1. Ouvrir l'application dans Pi Browser et se connecter avec Pi (une seule fois).
+2. Dans Supabase → SQL Editor du projet Mainnet : `update users set role='admin' where lower(pi_username)=lower('NOM_PI');`
+3. Rouvrir l'application : l'onglet **Compte** affiche le lien « Administration » (demandes, clients, techniciens, prestations, finance).
+Le rôle est relu en base à chaque appel `/api/admin/*` (403 sinon) ; un client ne peut pas se le donner.
 
 ## 3. Pi Developer Portal (Mainnet)
 1. Compte Pi avec KYC validé et portefeuille Mainnet actif (le portefeuille du développeur sert aux transferts de l'application).
